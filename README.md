@@ -861,9 +861,11 @@ int main() {
    <img width="1440" height="810" alt="스크린샷 2026-12-01 오전 10 35 16" src="https://github.com/user-attachments/assets/8b7d1a98-f0be-4ab7-a997-d348188c5f74" />
 
 
+* ./categorize UFO aliens.csv Elvis elvises.csv the_rest.csv
 
-
-
+*testcpp
+1. g++ testcpp.cpp -o testcpp
+2. ./testcpp 
 
 
 

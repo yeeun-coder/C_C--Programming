@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS 좌표 지도</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 10px;
+        }
+
+        #map {
+            width: 100%;
+            height: 85vh;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>GPS 좌표 및 속도 지도</h2>
+    <div id="map"></div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // JSON 데이터
+        const locations = [
+            {"latitude": 37.450878, "longitude": 126.656693, "info": "Speed = 21"},
+            {"latitude": 37.450878, "longitude": 126.656807, "info": "Speed = 23"},
+            {"latitude": 37.450878, "longitude": 126.656921, "info": "Speed = 17"},
+            {"latitude": 37.450878, "longitude": 126.657036, "info": "Speed = 22"},
+            {"latitude": 37.450878, "longitude": 126.657150, "info": "Speed = 14"},
+            {"latitude": 37.450878, "longitude": 126.657265, "info": "Speed = 16"},
+            {"latitude": 37.450878, "longitude": 126.657379, "info": "Speed = 18"},
+            {"latitude": 37.450878, "longitude": 126.657486, "info": "Speed = 22"},
+            {"latitude": 37.450878, "longitude": 126.657600, "info": "Speed = 17"},
+            {"latitude": 37.450878, "longitude": 126.657715, "info": "Speed = 23"},
+            {"latitude": 37.450878, "longitude": 126.657829, "info": "Speed = 14"},
+            {"latitude": 37.450878, "longitude": 126.657944, "info": "Speed = 19"},
+            {"latitude": 37.450878, "longitude": 126.658058, "info": "Speed = 16"},
+            {"latitude": 37.450878, "longitude": 126.658173, "info": "Speed = 16"},
+            {"latitude": 37.450878, "longitude": 126.658279, "info": "Speed = 21"}
+        ];
+
+        // 지도 생성
+        const map = L.map('map');
+
+        // OpenStreetMap 타일 연결
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // 좌표 배열
+        const coordinates = [];
+
+        // 각 좌표에 마커 표시
+        locations.forEach((location, index) => {
+            const lat = location.latitude;
+            const lng = location.longitude;
+
+            coordinates.push([lat, lng]);
+
+            L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup(`
+                    <b>Point ${index + 1}</b><br>
+                    Latitude: ${lat}<br>
+                    Longitude: ${lng}<br>
+                    ${location.info}
+                `);
+        });
+
+        // 좌표를 선으로 연결
+        const route = L.polyline(coordinates, {
+            color: 'blue',
+            weight: 4
+        }).addTo(map);
+
+        // 모든 좌표가 보이도록 지도 범위 설정
+        map.fitBounds(route.getBounds(), {
+            padding: [30, 30]
+        });
+
+        map.setView([37.450878, 126.657486], 17);
+    </script>
+</body>
+</html>

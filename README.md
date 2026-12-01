@@ -836,7 +836,29 @@ int main() {
 
 
 
+## json 파일 활용하여 실습
+### 터미널 실행
+1. gcc -o geo2json geo2json.c
+2. ./geo2json < gpsdata.csv > output.json
+3. 결과는 output.json으로 만들어짐
 
+### gpt 활용
+1. 프롬프트  
+  ```text
+  output.json 복붙
+  
+  json 포맷형식에 데이터를 python으로 html서버를 열어서 지도 위에 좌표를 표시하고 싶어
+  html 서버 실행하는 방법 (visual code 터미널)
+  html 파일 만들어줘
+  ```
+2.  index.html 복사
+
+## vscode
+1. index.html 파일을 json 있는 폴더에 생성
+2. 터미널에 ```python3 -m http.server 8000```
+3. 인터넷 주소 [http://localhost:8000](http://localhost:8000)로 이동
+4. 결과
+   <img width="1440" height="810" alt="스크린샷 2026-12-01 오전 10 35 16" src="https://github.com/user-attachments/assets/8b7d1a98-f0be-4ab7-a997-d348188c5f74" />
 
 
 
